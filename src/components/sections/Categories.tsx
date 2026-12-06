@@ -55,7 +55,7 @@ export const Categories: React.FC<CategoriesProps> = ({ onSelectCategory }) => {
           title={
             <>
               Products for every
-              <br />
+
               stage of the process.
             </>
           }

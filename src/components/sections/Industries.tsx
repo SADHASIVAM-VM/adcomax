@@ -21,7 +21,7 @@ export const Industries: React.FC = () => {
           title={
             <>
               Supporting different
-              <br />
+
               working environments.
             </>
           }

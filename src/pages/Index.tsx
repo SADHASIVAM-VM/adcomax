@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import AnnouncementBar from '../components/layout/AnnouncementBar';
+// import AnnouncementBar from '../components/layout/AnnouncementBar';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import Hero from '../components/sections/Hero';
-import Stats from '../components/sections/Stats';
+// import Stats from '../components/sections/Stats';
 import Categories from '../components/sections/Categories';
 import About from '../components/sections/About';
 import Products from '../components/sections/Products';
@@ -32,12 +32,15 @@ export const Index: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--paper)] text-[var(--ink)]">
-      <AnnouncementBar />
-      <Navbar />
+      {/* <AnnouncementBar /> */}
+      <Navbar
+        activeCategory={activeCategory}
+        onSelectCategory={handleSelectCategory}
+      />
 
       <main className="flex-grow">
         <Hero />
-        <Stats />
+        {/* <Stats /> */}
         <Categories onSelectCategory={handleSelectCategory} />
         <About />
         <Products
@@ -66,7 +69,7 @@ export const Index: React.FC = () => {
           className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-xl hover:shadow-2xl transition-transform hover:scale-108"
         >
           <WhatsappIcon className="w-8 h-8" />
-          
+
           {/* Subtle pulse ring */}
           <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-30 animate-ping -z-10" />
 

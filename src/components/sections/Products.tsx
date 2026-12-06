@@ -76,8 +76,7 @@ export const Products: React.FC<ProductsProps> = ({
         <SectionHeader
           kicker="Product highlights"
           title="Explore selected products."
-          intro="A selection from the supplied ADCOMAX catalogue. Click any product to view full details or filter by category below."
-        />
+         />
 
         {/* Category Filter Bar */}
         <div className="mb-8">
@@ -110,19 +109,17 @@ export const Products: React.FC<ProductsProps> = ({
                   whileHover={{ y: -1, scale: 1.02 }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ duration: 0.15 }}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer border shrink-0 whitespace-nowrap ${
-                    isSelected
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer border shrink-0 whitespace-nowrap ${isSelected
                       ? 'bg-[var(--forest)] text-white border-[var(--forest)] shadow-sm'
                       : 'bg-white text-[var(--ink)] border-[var(--line)] hover:border-[var(--green)] hover:bg-[#f6faf6]'
-                  }`}
+                    }`}
                 >
                   <span className="whitespace-nowrap text-xs">{category}</span>
                   <span
-                    className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[10px] font-extrabold rounded-full transition-colors shrink-0 ${
-                      isSelected
+                    className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[10px] font-extrabold rounded-full transition-colors shrink-0 ${isSelected
                         ? 'bg-[var(--lime)] text-[var(--teal)]'
                         : 'bg-[#eaf4ec] text-[var(--forest)]'
-                    }`}
+                      }`}
                   >
                     {count}
                   </span>
