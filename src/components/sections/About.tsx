@@ -1,237 +1,349 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { COMPANY_INFO, ABOUT_FEATURES, CATEGORIES } from '../../data/content';
+import { COMPANY_INFO } from '../../data/content';
 import { catalogueProducts } from '../../data/products';
 import {
   ArrowUpRightIcon,
   BoxIcon,
-  CheckCircleIcon,
   DocumentIcon,
   GroupIcon,
-  LocationIcon,
+  Menu2Icon,
+  PlusIcon,
+  SettingsIcon,
+  ShieldIcon,
+  StarIcon,
+  TruckIcon,
 } from '@astraicons/react/linear';
-import {
-  fadeInUp,
-  fadeInLeft,
-  fadeInRight,
-  staggerContainer,
-  staggerItem,
-} from '../../lib/animations';
+import { fadeInUp, staggerContainer, staggerItem } from '../../lib/animations';
 
-const PILLAR_DETAILS: Record<
-  string,
-  { num: string; icon: React.ReactNode; summary: string }
-> = {
-  'Customer requirement focus': {
-    num: '01',
-    icon: <CheckCircleIcon className="w-5 h-5" />,
-    summary: 'Aligning product selection and supply responsiveness with real workshop requirements.',
-  },
-  'Stock planning support': {
-    num: '02',
-    icon: <BoxIcon className="w-5 h-5" />,
-    summary: 'Planning support that accounts for ongoing usage, reorder cycles, and product needs.',
-  },
-  'Technical information': {
-    num: '03',
-    icon: <DocumentIcon className="w-5 h-5" />,
-    summary: 'Sharing product-related technical information and practical expertise with buyers.',
-  },
-  'Customer training': {
-    num: '04',
-    icon: <GroupIcon className="w-5 h-5" />,
-    summary: 'Guidance and training built into our customer-focused distribution approach.',
-  },
-};
+const AdcomaxMark: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' }) => (
+  <svg
+    viewBox="0 0 32 32"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    <path
+      d="M16 4L5.5 27H11.5L16 16.5L20.5 27H26.5L16 4Z"
+      fill="currentColor"
+    />
+    <path d="M12.5 21H19.5L18 24.5H14L12.5 21Z" fill="currentColor" fillOpacity="0.8" />
+  </svg>
+);
 
 export const About: React.FC = () => {
   return (
     <section
-      className="py-20 md:py-24 bg-[#eef6ee]/70 border-y border-[var(--line)]"
+      className="py-20 md:py-24 bg-[#f5f8f6] border-y border-[var(--line)]"
       id="about"
     >
-      <div className="site-container space-y-12">
-        {/* Top Asymmetric Editorial Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-          <motion.div
-            className="lg:col-span-6"
-            variants={fadeInLeft}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-          >
-            <div className="inline-flex items-center gap-3 mb-3">
-              <span className="w-6 h-[2px] bg-[var(--green)]" />
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[var(--green)]">
-                Who We Are · Est. {COMPANY_INFO.establishedYear}
-              </span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-[var(--teal)] leading-[1.08] tracking-[-0.025em] m-0">
-              Focused on your requirements.{' '}
-              <span className="text-[var(--green)]">
-                Committed to dependable support.
-              </span>
-            </h2>
-          </motion.div>
+      <div className="site-container">
+        {/* Compact Section Heading */}
+        <motion.div
+          variants={fadeInUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-60px' }}
+          className="text-center max-w-2xl mx-auto mb-12"
+        >
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-white border border-[var(--line)] text-[11px] font-extrabold uppercase tracking-[0.2em] text-[var(--green)] shadow-2xs mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--lime)]" />
+            <span>Who We Are · Est. {COMPANY_INFO.establishedYear}</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-[var(--teal)] leading-[1.08] tracking-[-0.025em] m-0">
+            Focused on your requirements.{' '}
+            <span className="text-[var(--green)]">Dependable support.</span>
+          </h2>
+        </motion.div>
 
-          <motion.div
-            className="lg:col-span-6 border-l-2 border-[#c2d856] pl-5 sm:pl-6 space-y-3"
-            variants={fadeInRight}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-          >
-            <p className="text-[14px] sm:text-[15px] text-[#45645a] leading-[1.75] m-0">
-              <strong className="text-[var(--forest)] font-bold">
-                {COMPANY_INFO.legalName}
-              </strong>{' '}
-              is a distribution business serving automotive industries, the woodworking segment and
-              retail. The company profile highlights initiatives such as stock planning, customer
-              training, sharing technical information and providing expertise to address customer
-              requirements.
-            </p>
-            <p className="text-[14px] sm:text-[15px] text-[var(--muted)] leading-[1.7] m-0">
-              We aim to build lasting business relationships through responsive communication and
-              product-focused support.
-            </p>
-          </motion.div>
-        </div>
+        {/* 3-Column Frosted Architectural Bento Showcase */}
+        <motion.div
+          className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-60px' }}
+        >
+          {/* COLUMN 1 */}
+          <div className="flex flex-col gap-5">
+            {/* Tile 1: Concentric Supply Hub Ring */}
+            <motion.div
+              variants={staggerItem}
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.2 }}
+              className="relative rounded-3xl bg-gradient-to-br from-[#eef4f0] to-[#e4ede8] border border-white/80 shadow-[0_14px_35px_rgba(5,52,56,0.06)] p-6 min-h-[225px] flex items-center justify-center overflow-hidden"
+            >
+              {/* Concentric rings */}
+              <div className="absolute w-56 h-56 rounded-full border border-white/75 bg-white/20 pointer-events-none" />
+              <div className="absolute w-40 h-40 rounded-full border border-white/90 bg-white/35 pointer-events-none" />
 
-        {/* Bottom Architectural Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left Dark Anchor Positioning Card */}
-          <motion.div
-            className="lg:col-span-5 relative rounded-2xl bg-[#151e1e] text-white p-7 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_20px_50px_rgba(5,52,56,0.16)]"
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-            whileHover={{ y: -3 }}
-            transition={{ duration: 0.25 }}
-          >
-            {/* Subtle Ambient Radial Highlight */}
-            <div className="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-[#c2d856]/15 blur-2xl pointer-events-none" />
-            <div className="absolute -left-16 -bottom-16 w-52 h-52 rounded-full bg-[var(--green)]/15 blur-2xl pointer-events-none" />
+              <div className="relative z-10 flex items-center justify-center gap-3 sm:gap-4">
+                <div className="w-11 h-11 rounded-full bg-white/85 border border-white shadow-sm flex items-center justify-center text-[var(--green)]">
+                  <DocumentIcon className="w-5 h-5" />
+                </div>
 
-            <div className="relative z-10">
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#c2d856]">
-                  <span className="w-2 h-2 rounded-full bg-[#c2d856]" />
-                  About {COMPANY_INFO.name}
+                <span className="text-[10px] text-[var(--green)]/60 select-none" aria-hidden="true">
+                  ◁
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-extrabold tracking-[0.14em] uppercase text-white">
+
+                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#23b886] via-[#128f66] to-[#044B39] border-4 border-white/80 shadow-[0_14px_32px_rgba(4,75,57,0.28)] flex items-center justify-center text-white">
+                  <AdcomaxMark className="w-9 h-9" />
+                </div>
+
+                <span className="text-[10px] text-[var(--green)]/60 select-none" aria-hidden="true">
+                  ▷
+                </span>
+
+                <div className="w-11 h-11 rounded-full bg-white/85 border border-white shadow-sm flex items-center justify-center text-[var(--green)]">
+                  <GroupIcon className="w-5 h-5" />
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Tile 2: Modular Requirement Focus */}
+            <motion.div
+              variants={staggerItem}
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.2 }}
+              className="relative flex-1 rounded-3xl bg-gradient-to-br from-[#eef4f0] to-[#e4ede8] border border-white/80 shadow-[0_14px_35px_rgba(5,52,56,0.06)] p-6 sm:p-7 flex flex-col justify-between overflow-hidden min-h-[300px]"
+            >
+              {/* Modular UI Block Illustration */}
+              <div className="relative my-auto py-4 flex items-center justify-center">
+                {/* Faint outer architectural outline */}
+                <div className="relative w-60 h-36 rounded-2xl border border-[#c5d8cd] flex items-center justify-end p-2.5 gap-2">
+                  {/* Left floating chip */}
+                  <div className="absolute -left-5 top-1/2 -translate-y-1/2 flex items-center">
+                    <div className="px-3.5 py-2 rounded-full bg-white/90 border border-white shadow-sm flex items-center gap-1.5">
+                      <span className="w-5 h-1.5 rounded-full bg-[var(--green)]" />
+                    </div>
+                    <div className="w-4 h-[1px] bg-[#b9cfc3]" />
+                  </div>
+
+                  {/* Two stacked modular squares */}
+                  <div className="flex flex-col gap-2">
+                    <div className="relative w-14 h-14 rounded-xl bg-gradient-to-br from-[#23b886] to-[#044B39] shadow-[0_10px_24px_rgba(4,75,57,0.28)] flex items-center justify-center text-white border border-white/40">
+                      <PlusIcon className="w-6 h-6" />
+                      {/* Pointer cursor accent */}
+                      <svg
+                        viewBox="0 0 18 18"
+                        className="w-4 h-4 absolute -bottom-1.5 -right-1.5 text-white drop-shadow"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M2 2L14 7L8.5 9.5L6 15L2 2Z" />
+                      </svg>
+                    </div>
+                    <div className="w-14 h-14 rounded-xl bg-white/75 border border-white shadow-xs flex items-center justify-center text-[var(--green)]">
+                      <AdcomaxMark className="w-6 h-6" />
+                    </div>
+                  </div>
+
+                  {/* Tall glass card alongside */}
+                  <div className="w-16 h-[120px] rounded-xl bg-white/60 border border-white/90 shadow-inner" />
+                </div>
+              </div>
+
+              <div className="pt-2 text-left">
+                <h3 className="text-[20px] font-black leading-[1.15] text-[var(--forest)] m-0">
+                  Customer-Focused
+                  <span className="block text-[var(--green)]">Requirements</span>
+                </h3>
+                <p className="mt-2 text-[12px] sm:text-[13px] text-[var(--muted)] leading-[1.6] m-0">
+                  Aligning product selection, technical guidance, and stock planning with real
+                  workshop needs.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* COLUMN 2 (Centerpiece) */}
+          <div className="flex flex-col gap-5">
+            {/* Tile 3: Brand Wordmark Pill */}
+            <motion.div
+              variants={staggerItem}
+              whileHover={{ y: -2 }}
+              transition={{ duration: 0.2 }}
+              className="relative rounded-3xl bg-gradient-to-br from-[#eef4f0] to-[#e4ede8] border border-white/80 shadow-[0_14px_35px_rgba(5,52,56,0.06)] px-6 py-5 flex items-center justify-center gap-3 overflow-hidden"
+            >
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#23b886] to-[#044B39] shadow-[0_8px_18px_rgba(4,75,57,0.25)] flex items-center justify-center text-white">
+                <AdcomaxMark className="w-5 h-5" />
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-xl font-black tracking-[-0.02em] text-[var(--forest)]">
+                  {COMPANY_INFO.name}
+                </span>
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[var(--green)]">
                   Est. {COMPANY_INFO.establishedYear}
                 </span>
               </div>
-
-              <h3 className="mt-8 text-3xl sm:text-[34px] font-black leading-[1.08] tracking-[-0.02em] text-white">
-                More than products.
-                <span className="block text-[#c2d856] italic font-semibold mt-1">
-                  A supply partner.
-                </span>
-              </h3>
-
-              <p className="mt-4 text-[13px] sm:text-[14px] text-[#c7d3d0] leading-relaxed max-w-sm">
-                Understanding requirements. Supporting day-to-day industrial, automotive, and
-                woodworking operations with reliable distribution.
-              </p>
-            </div>
-
-            <div className="relative z-10 mt-8 pt-5 border-t border-white/15 grid grid-cols-2 gap-4">
-              <div>
-                <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#9eb0ad]">
-                  Headquarters
-                </div>
-                <div className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-white">
-                  <LocationIcon className="w-3.5 h-3.5 text-[#c2d856] shrink-0" />
-                  <span>{COMPANY_INFO.locationSummary}</span>
-                </div>
-              </div>
-              <div>
-                <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#9eb0ad]">
-                  Coverage
-                </div>
-                <div className="mt-1 text-xs font-bold text-white">
-                  {catalogueProducts.length} Items · {CATEGORIES.length} Categories
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right 2x2 Operational Pillar Cards + Action Footer */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-4">
-            <motion.div
-              className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1"
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-60px' }}
-            >
-              {ABOUT_FEATURES.map((feature, index) => {
-                const detail = PILLAR_DETAILS[feature] || {
-                  num: `0${index + 1}`,
-                  icon: <CheckCircleIcon className="w-5 h-5" />,
-                  summary: 'Dedicated distribution and customer support.',
-                };
-
-                return (
-                  <motion.div
-                    key={feature}
-                    variants={staggerItem}
-                    whileHover={{ y: -4 }}
-                    transition={{ duration: 0.2 }}
-                    className="group bg-white rounded-2xl border border-[var(--line)] hover:border-[var(--green)] p-5 sm:p-6 flex flex-col justify-between shadow-xs hover:shadow-[var(--shadow)] transition-all"
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="w-10 h-10 rounded-xl bg-[#eaf8e5] text-[var(--forest)] group-hover:bg-[var(--forest)] group-hover:text-white flex items-center justify-center transition-colors">
-                        {detail.icon}
-                      </span>
-                      <span className="text-xs font-black tracking-[0.16em] text-[#9bb3a8] group-hover:text-[var(--green)] transition-colors">
-                        {detail.num}
-                      </span>
-                    </div>
-
-                    <div className="mt-5">
-                      <h3 className="text-[16px] font-extrabold text-[var(--forest)] m-0">
-                        {feature}
-                      </h3>
-                      <p className="mt-1.5 text-[12px] text-[var(--muted)] leading-[1.65] m-0">
-                        {detail.summary}
-                      </p>
-                    </div>
-                  </motion.div>
-                );
-              })}
             </motion.div>
 
-            {/* Bottom Summary Bar */}
+            {/* Tile 4: Isometric 3D Hub Showcase */}
             <motion.div
-              variants={fadeInUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="bg-white rounded-2xl border border-[var(--line)] px-5 py-4 flex flex-wrap items-center justify-between gap-4"
+              variants={staggerItem}
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.2 }}
+              className="relative flex-1 rounded-3xl bg-gradient-to-b from-[#edf3ef] to-[#e2ece6] border border-white/80 shadow-[0_16px_40px_rgba(5,52,56,0.08)] p-6 sm:p-7 flex flex-col justify-between items-center text-center overflow-hidden min-h-[430px]"
             >
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-bold text-[var(--forest)]">
-                <span>Automotive</span>
-                <span className="text-[var(--green)]" aria-hidden="true">•</span>
-                <span>Woodworking</span>
-                <span className="text-[var(--green)]" aria-hidden="true">•</span>
-                <span>Retail Distribution</span>
+              {/* Top Floating Connected Pills */}
+              <div className="relative z-10 w-full flex items-center justify-between gap-2 px-1 pt-1">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 border border-white shadow-xs text-[11px] font-bold text-[var(--forest)]">
+                  <BoxIcon className="w-3.5 h-3.5 text-[var(--green)]" />
+                  <span>Stock Planning</span>
+                </div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 border border-white shadow-xs text-[11px] font-bold text-[var(--forest)]">
+                  <Menu2Icon className="w-3.5 h-3.5 text-[var(--green)]" />
+                  <span>Tech Support</span>
+                </div>
               </div>
 
-              <motion.a
-                href="#contact"
-                whileHover={{ x: 2 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[#dd642d] hover:text-[var(--forest)] transition-colors"
+              {/* Subtle SVG Orthogonal Connector Lines */}
+              <svg
+                viewBox="0 0 260 56"
+                className="w-56 h-11 -my-2 text-[#b9cfc3] pointer-events-none"
+                fill="none"
+                aria-hidden="true"
               >
-                <span>Connect with our team</span>
-                <ArrowUpRightIcon className="w-3.5 h-3.5" />
-              </motion.a>
+                <path
+                  d="M42 0 V18 L112 46"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                />
+                <path
+                  d="M218 0 V18 L148 46"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                />
+              </svg>
+
+              {/* Isometric Layered Rings + Glowing 3D Emblem Tile */}
+              <div className="relative my-2 flex items-center justify-center w-52 h-44">
+                <div
+                  className="absolute w-44 h-44 rounded-3xl border border-white/80 bg-white/25"
+                  style={{ transform: 'rotateX(58deg) rotateZ(45deg)' }}
+                />
+                <div
+                  className="absolute w-32 h-32 rounded-2xl border border-white bg-white/45"
+                  style={{ transform: 'rotateX(58deg) rotateZ(45deg)' }}
+                />
+                <div
+                  className="relative z-10 w-24 h-24 rounded-2xl bg-gradient-to-br from-[#28c58f] via-[#17986c] to-[#044B39] border-2 border-white/75 shadow-[0_22px_40px_rgba(4,75,57,0.36)] flex items-center justify-center text-white"
+                  style={{ transform: 'rotateX(52deg) rotateZ(45deg)' }}
+                >
+                  <AdcomaxMark className="w-11 h-11 -rotate-45" />
+                </div>
+              </div>
+
+              {/* Bottom Centered Summary */}
+              <div className="relative z-10 pt-2 max-w-[270px]">
+                <h3 className="text-[22px] sm:text-[24px] font-black leading-[1.12] text-[var(--forest)] m-0">
+                  Dependable
+                  <span className="block text-[var(--green)]">Supply Partner</span>
+                </h3>
+                <p className="mt-2.5 text-[12px] sm:text-[13px] text-[var(--muted)] leading-[1.6] m-0">
+                  {COMPANY_INFO.legalName} serves automotive, woodworking, and retail businesses
+                  with reliable distribution support.
+                </p>
+              </div>
             </motion.div>
           </div>
-        </div>
+
+          {/* COLUMN 3 */}
+          <div className="flex flex-col gap-5">
+            {/* Tile 5: Trusted Padlock / Operational Assurance Card */}
+            <motion.div
+              variants={staggerItem}
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.2 }}
+              className="relative flex-1 rounded-3xl bg-gradient-to-br from-[#eef4f0] to-[#e4ede8] border border-white/80 shadow-[0_14px_35px_rgba(5,52,56,0.06)] p-6 sm:p-7 flex flex-col justify-between items-center text-center overflow-hidden min-h-[290px]"
+            >
+              <div className="relative z-10">
+                <p className="text-[13px] sm:text-[14px] font-bold text-[var(--forest)] leading-snug m-0">
+                  Supplied with confidence
+                  <span className="block text-[var(--muted)] font-semibold">
+                    consistent product quality
+                  </span>
+                </p>
+              </div>
+
+              {/* Architectural Padlock / Seal Graphic */}
+              <div className="relative my-auto pt-4 flex items-center justify-center">
+                <div className="absolute w-44 h-44 rounded-full border border-white/80 bg-white/25 pointer-events-none" />
+                <div className="relative flex flex-col items-center">
+                  {/* Shackle Arch */}
+                  <div className="w-16 h-11 rounded-t-full border-[7px] border-b-0 border-[#1EA97B] -mb-3 shadow-xs" />
+                  {/* Lock Circular Body */}
+                  <div className="relative z-10 w-28 h-28 rounded-full bg-white/85 border-2 border-white shadow-[0_14px_32px_rgba(5,52,56,0.12)] flex items-center justify-center">
+                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#23b886] via-[#128f66] to-[#044B39] flex items-center justify-center text-white shadow-inner">
+                      <AdcomaxMark className="w-9 h-9" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Tile 6: Circular Segmented Catalogue Dial */}
+            <motion.div
+              variants={staggerItem}
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.2 }}
+              className="relative rounded-3xl bg-gradient-to-br from-[#eef4f0] to-[#e4ede8] border border-white/80 shadow-[0_14px_35px_rgba(5,52,56,0.06)] p-6 min-h-[235px] flex items-center justify-center overflow-hidden"
+            >
+              {/* Circular Dial Container */}
+              <div className="relative w-48 h-48 rounded-full bg-white/60 border border-white shadow-inner flex items-center justify-center">
+                {/* Perimeter Icons */}
+                <span className="absolute top-2.5 left-1/2 -translate-x-1/2 text-[var(--muted)]/70">
+                  <DocumentIcon className="w-3.5 h-3.5" />
+                </span>
+                <span className="absolute top-7 right-6 text-[var(--muted)]/70">
+                  <TruckIcon className="w-3.5 h-3.5" />
+                </span>
+                <span className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-8 rounded-full bg-white border border-[var(--line)] shadow-xs flex items-center justify-center text-[var(--forest)]">
+                  <BoxIcon className="w-3.5 h-3.5" />
+                </span>
+                <span className="absolute bottom-7 right-6 text-[var(--muted)]/70">
+                  <GroupIcon className="w-3.5 h-3.5" />
+                </span>
+                <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 text-[var(--muted)]/70">
+                  <ShieldIcon className="w-3.5 h-3.5" />
+                </span>
+                <span className="absolute bottom-7 left-6 text-[var(--muted)]/70">
+                  <SettingsIcon className="w-3.5 h-3.5" />
+                </span>
+                <span className="absolute top-7 left-6 text-[var(--muted)]/70">
+                  <StarIcon className="w-3.5 h-3.5" />
+                </span>
+
+                {/* Left Segmented Progress Ticks */}
+                <div
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 flex flex-col gap-1"
+                  aria-hidden="true"
+                >
+                  {[0.25, 0.35, 0.5, 0.7, 0.9, 1, 0.8, 0.55].map((opacity, idx) => (
+                    <span
+                      key={idx}
+                      className="w-2.5 h-1 rounded-full bg-[var(--green)]"
+                      style={{ opacity }}
+                    />
+                  ))}
+                </div>
+
+                {/* Central Glowing Stat Circle */}
+                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#23b886] via-[#128f66] to-[#044B39] border-4 border-white shadow-[0_12px_28px_rgba(4,75,57,0.28)] flex flex-col items-center justify-center text-white text-center">
+                  <span className="text-2xl font-black leading-none tracking-tight">
+                    {catalogueProducts.length}
+                  </span>
+                  <span className="mt-1 text-[9px] font-bold uppercase tracking-wider text-white/85">
+                    Products
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
+
+       
       </div>
     </section>
   );

@@ -40,10 +40,6 @@ export const Categories: React.FC<CategoriesProps> = ({ onSelectCategory }) => {
     if (onSelectCategory && categoryFilterMapping[catId]) {
       e.preventDefault();
       onSelectCategory(categoryFilterMapping[catId]);
-      const productListElem = document.getElementById('product-list');
-      if (productListElem) {
-        productListElem.scrollIntoView({ behavior: 'smooth' });
-      }
     }
   };
 

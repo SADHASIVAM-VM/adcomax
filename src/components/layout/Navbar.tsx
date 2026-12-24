@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { COMPANY_INFO, NAV_LINKS } from '../../data/content';
 import { catalogueProducts } from '../../data/products';
@@ -17,12 +17,14 @@ import {
   FlashIcon,
   DiamondIcon,
   SettingsIcon,
-  ChevronDownIcon,
 } from '@astraicons/react/linear';
 
 interface NavbarProps {
+  currentPage?: 'home' | 'products';
   activeCategory?: string;
   onSelectCategory?: (category: string) => void;
+  onNavigateHome?: (sectionId?: string) => void;
+  onNavigateProducts?: (category?: string) => void;
 }
 
 const getCategoryIcon = (category: string) => {
@@ -39,12 +41,41 @@ const getCategoryIcon = (category: string) => {
 };
 
 export const Navbar: React.FC<NavbarProps> = ({
+  currentPage = 'home',
   activeCategory = 'All',
   onSelectCategory,
+  onNavigateHome,
+  onNavigateProducts,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [productDropdownOpen, setProductDropdownOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [isOverHero, setIsOverHero] = useState(() => currentPage === 'home');
+
+  useEffect(() => {
+    if (currentPage !== 'home') {
+      setIsOverHero(false);
+      return;
+    }
+
+    const updateNavState = () => {
+      const heroEl = document.getElementById('home');
+      if (!heroEl) {
+        setIsOverHero(window.scrollY < 500);
+        return;
+      }
+      const heroEnd = heroEl.offsetTop + heroEl.offsetHeight - 80;
+      setIsOverHero(window.scrollY < heroEnd);
+    };
+
+    updateNavState();
+    window.addEventListener('scroll', updateNavState, { passive: true });
+    window.addEventListener('resize', updateNavState);
+    return () => {
+      window.removeEventListener('scroll', updateNavState);
+      window.removeEventListener('resize', updateNavState);
+    };
+  }, [currentPage]);
 
   const categoryItems = useMemo(() => {
     const map = new Map<string, { count: number; samples: string[] }>();
@@ -74,14 +105,35 @@ export const Navbar: React.FC<NavbarProps> = ({
     setProductDropdownOpen(false);
   };
 
-  const handleCategorySelect = (category: string) => {
-    if (onSelectCategory) {
-      onSelectCategory(category);
+  const handleSectionLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    handleLinkClick();
+    if (href === '#products' && onNavigateProducts) {
+      e.preventDefault();
+      onNavigateProducts('All');
+      return;
     }
+    if (onNavigateHome) {
+      e.preventDefault();
+      onNavigateHome(href.replace(/^#/, ''));
+    }
+  };
+
+  const handleCategorySelect = (category: string) => {
     setProductDropdownOpen(false);
     setMobileMenuOpen(false);
     setMobileProductsOpen(false);
 
+    if (onNavigateProducts) {
+      onNavigateProducts(category);
+      return;
+    }
+
+    if (onSelectCategory) {
+      onSelectCategory(category);
+    }
     const productListElem = document.getElementById('product-list');
     if (productListElem) {
       productListElem.scrollIntoView({ behavior: 'smooth' });
@@ -89,12 +141,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="nav-wrap">
+    <header className={`nav-wrap ${isOverHero ? 'nav-transparent' : ''}`}>
       <nav className="site-container nav-container" aria-label="Main Navigation">
         <motion.a
           className="brand"
           href="#home"
-          onClick={handleLinkClick}
+          onClick={(e) => handleSectionLinkClick(e, '#home')}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
         >
@@ -121,17 +173,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                 >
                   <motion.a
-                    href={link.href}
-                    onClick={handleLinkClick}
+                    href="#/products"
+                    onClick={(e) => handleSectionLinkClick(e, '#products')}
                     onFocus={() => setProductDropdownOpen(true)}
-                    whileHover={{ y: -2, color: 'var(--green)' }}
+                    whileHover={{ y: -2, color: isOverHero ? '#a8ef32' : 'var(--green)' }}
                     transition={{ duration: 0.15 }}
-                    className="inline-flex items-center gap-1.5 py-2"
+                    className={`inline-flex items-center gap-1.5 py-2 ${
+                      currentPage === 'products' ? 'text-[var(--green)] font-bold' : ''
+                    }`}
                     aria-expanded={productDropdownOpen}
                     aria-haspopup="true"
                   >
                     <span>{link.label}</span>
-                    <ChevronDownIcon
+                    <ArrowDownIcon
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         productDropdownOpen ? 'rotate-180 text-[var(--green)]' : ''
                       }`}
@@ -248,8 +302,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               <motion.a
                 key={link.href}
                 href={link.href}
-                onClick={handleLinkClick}
-                whileHover={{ y: -2, color: 'var(--green)' }}
+                onClick={(e) => handleSectionLinkClick(e, link.href)}
+                whileHover={{ y: -2, color: isOverHero ? '#a8ef32' : 'var(--green)' }}
                 transition={{ duration: 0.15 }}
               >
                 {link.label}
@@ -260,7 +314,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         <div className="flex gap-2 items-center">
           <motion.a
-            className="btn btn-primary"
+            className={`btn transition-colors ${
+              isOverHero
+                ? 'bg-white hover:bg-[#a8ef32] text-white hover:text-[#0b110f] border border-white/25 backdrop-blur-sm'
+                : 'btn-primary'
+            }`}
             href="tel:+918010661213"
             onClick={handleLinkClick}
             whileHover={{ scale: 1.05 }}
@@ -309,9 +367,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <div className="flex items-center justify-between">
                       <a
-                        href={link.href}
-                        onClick={handleLinkClick}
-                        className="text-sm font-semibold text-[#45645a] hover:text-[var(--green)] py-1.5 flex-1"
+                        href="#/products"
+                        onClick={(e) => handleSectionLinkClick(e, '#products')}
+                        className={`text-sm font-semibold hover:text-[var(--green)] py-1.5 flex-1 ${
+                          currentPage === 'products' ? 'text-[var(--green)]' : 'text-[#45645a]'
+                        }`}
                       >
                         {link.label}
                       </a>
@@ -385,7 +445,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <motion.a
                   key={link.href}
                   href={link.href}
-                  onClick={handleLinkClick}
+                  onClick={(e) => handleSectionLinkClick(e, link.href)}
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.04 }}
